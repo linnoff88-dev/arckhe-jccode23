@@ -2,6 +2,7 @@
 
 <html class="dark" lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>5.2 CLAUDE.md e memória persistente | Claude Code</title>
@@ -12,7 +13,7 @@
       theme: {
         extend: {
           colors: {
-            primary: '#FACC15',
+            primary: '#6C67BD',
             dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
           }
         }
@@ -43,8 +44,8 @@
     html:not(.dark) .bg-gradient-to-b,
     html:not(.dark) .bg-gradient-to-r,
     html:not(.dark) .bg-gradient-to-br { background-image: none; }
-    html:not(.dark) .text-primary { color: #a16207; }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .text-red-400 { color: #dc2626; }
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
     .dark .border-dark-600 { border-color: #374151; }
@@ -79,9 +80,9 @@
 /* Viewport meta (se não existir) */
 
 </style>
-<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha5/modulo-5-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha5/modulo-5-2.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/curso/trilha5/modulo-5-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/en/curso/trilha5/modulo-5-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/es/curso/trilha5/modulo-5-2.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="../../en/curso/trilha5/modulo-5-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha5/modulo-5-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-5-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha5/modulo-5-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha5/modulo-5-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
 <!-- NAVIGATION -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -142,7 +143,7 @@
 <path d="M0,0 L6,3 L0,6 Z" fill="#2dd4bf"></path>
 </marker>
 <marker id="m52-ahc" markerheight="6" markerwidth="6" orient="auto" refx="3" refy="3">
-<path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"></path>
+<path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path>
 </marker>
 </defs>
 <rect fill="url(#m52-grid)" height="160" width="700"></rect>
@@ -160,12 +161,12 @@
 <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="260" y="107">ao iniciar</text>
 <line marker-end="url(#m52-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="340" x2="368" y1="80" y2="80"></line>
 <!-- Step 3 -->
-<rect fill="#0e1b26" height="60" rx="10" stroke="#38bdf8" stroke-width="1.5" width="150" x="370" y="50"></rect>
+<rect fill="#0e1b26" height="60" rx="10" stroke="#697B93" stroke-width="1.5" width="150" x="370" y="50"></rect>
 <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="445" y="75">🧠 Contexto</text>
 <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="445" y="93">projeto compreendido</text>
-<line marker-end="url(#m52-ahc)" stroke="#38bdf8" stroke-width="1.5" x1="520" x2="548" y1="80" y2="80"></line>
+<line marker-end="url(#m52-ahc)" stroke="#697B93" stroke-width="1.5" x1="520" x2="548" y1="80" y2="80"></line>
 <!-- Step 4 -->
-<rect fill="#0e1b26" height="50" rx="10" stroke="#38bdf8" stroke-width="1.5" width="140" x="550" y="55"></rect>
+<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="1.5" width="140" x="550" y="55"></rect>
 <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="620" y="76">✅ Resposta</text>
 <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="620" y="94">precisa e coerente</text>
 </svg>

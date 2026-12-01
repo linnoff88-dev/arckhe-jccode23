@@ -2,6 +2,7 @@
 
 <html class="dark" lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>5.1 Arquitectura de un proyecto | Claude Code</title>
@@ -12,7 +13,7 @@
       theme: {
         extend: {
           colors: {
-            primary: '#FACC15',
+            primary: '#6C67BD',
             dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
           }
         }
@@ -43,17 +44,17 @@
     html:not(.dark) .bg-gradient-to-b,
     html:not(.dark) .bg-gradient-to-r,
     html:not(.dark) .bg-gradient-to-br { background-image: none; }
-    html:not(.dark) .text-primary { color: #a16207; }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .text-red-400 { color: #dc2626; }
     html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
     .dark .border-dark-600 { border-color: #374151; }
     .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
     html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
   </style>
-<link href="https://linnoff88-dev.github.io/arckhe-/curso/trilha5/modulo-5-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/en/curso/trilha5/modulo-5-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/es/curso/trilha5/modulo-5-1.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/curso/trilha5/modulo-5-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/en/curso/trilha5/modulo-5-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/es/curso/trilha5/modulo-5-1.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha5/modulo-5-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-5-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha5/modulo-5-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-5-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
 <!-- NAVIGATION -->
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -123,16 +124,16 @@
 <!-- Lines from root -->
 <line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.2" x1="290" x2="90" y1="52" y2="100"></line>
 <line marker-end="url(#m51-ah)" stroke="#2dd4bf" stroke-width="1.2" x1="320" x2="240" y1="52" y2="100"></line>
-<line marker-end="url(#m51-ah)" stroke="#38bdf8" stroke-width="1.2" x1="380" x2="460" y1="52" y2="100"></line>
-<line marker-end="url(#m51-ah)" stroke="#38bdf8" stroke-width="1.2" x1="410" x2="610" y1="52" y2="100"></line>
+<line marker-end="url(#m51-ah)" stroke="#697B93" stroke-width="1.2" x1="380" x2="460" y1="52" y2="100"></line>
+<line marker-end="url(#m51-ah)" stroke="#697B93" stroke-width="1.2" x1="410" x2="610" y1="52" y2="100"></line>
 <!-- Children -->
 <rect fill="#0c1f1c" height="40" rx="8" stroke="#2dd4bf" stroke-width="1.5" width="140" x="20" y="100"></rect>
 <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="90" y="124">src/ — código</text>
 <rect fill="#0c1f1c" height="40" rx="8" stroke="#2dd4bf" stroke-width="1.5" width="140" x="170" y="100"></rect>
 <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="240" y="124">scripts/ — automatización</text>
-<rect fill="#0c1f1c" height="40" rx="8" stroke="#38bdf8" stroke-width="1.5" width="140" x="390" y="100"></rect>
+<rect fill="#0c1f1c" height="40" rx="8" stroke="#697B93" stroke-width="1.5" width="140" x="390" y="100"></rect>
 <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="460" y="124">docs/ — decisiones</text>
-<rect fill="#0c1f1c" height="40" rx="8" stroke="#38bdf8" stroke-width="1.5" width="140" x="540" y="100"></rect>
+<rect fill="#0c1f1c" height="40" rx="8" stroke="#697B93" stroke-width="1.5" width="140" x="540" y="100"></rect>
 <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="610" y="124">tests/ — cobertura</text>
 <!-- Sub labels -->
 <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="90" y="160">components, utils, types</text>
