@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>5.2 CLAUDE.md y memoria persistente | Claude Code</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>5.2 CLAUDE.md y memoria persistente | Claude Code</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -18,179 +39,16 @@
           }
         }
       }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .text-teal-400 { color: #0f766e; }
-    html:not(.dark) .bg-teal-500\/20 { background-color: #ccfbf1; }
-    html:not(.dark) .border-teal-500\/30 { border-color: #99f6e4; }
-    html:not(.dark) .from-teal-900\/30 { --tw-gradient-from: #f0fdfa; }
-    html:not(.dark) .bg-gradient-to-b,
-    html:not(.dark) .bg-gradient-to-r,
-    html:not(.dark) .bg-gradient-to-br { background-image: none; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-red-400 { color: #dc2626; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) svg[role="img"] { filter: saturate(0.82) brightness(0.96); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-teal-400{color:#0f766e}html:not(.dark) .bg-teal-500\/20{background-color:#ccfbf1}html:not(.dark) .border-teal-500\/30{border-color:#99f6e4}html:not(.dark) .from-teal-900\/30{--tw-gradient-from:#f0fdfa}html:not(.dark) .bg-gradient-to-b,html:not(.dark) .bg-gradient-to-br,html:not(.dark) .bg-gradient-to-r{background-image:none}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-red-400{color:#dc2626}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) svg[role=img]{filter:saturate(.82) brightness(.96)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-jccode23/curso/trilha5/modulo-5-2.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-jccode23/en/curso/trilha5/modulo-5-2.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-jccode23/es/curso/trilha5/modulo-5-2.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha5/modulo-5-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-5-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2" href="../../index.html"> <span class="text-xl">🤖</span> <span class="font-bold text-primary">Claude Code</span> </a> <a class="text-sky-400 text-sm font-medium hidden sm:block" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-1"> <a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors hidden md:block" href="../trilha1/index.html">🧭 Fundamentos</a> <a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors hidden md:block" href="../trilha2/index.html">⚙️ Instalación</a> <a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors hidden md:block" href="../trilha3/index.html">🧩 Skills</a> <a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors hidden md:block" href="../trilha4/index.html">🔁 Automatización</a> <a class="px-3 py-1.5 rounded-lg text-sm text-teal-400 bg-teal-500/10 font-medium" href="index.html">🏗️ Proyectos</a> <a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors hidden md:block" href="../trilha6/index.html">🚀 Deploy</a> <button class="ml-2 p-2 rounded-lg text-neutral-400 hover:text-neutral-100 hover:bg-dark-700 transition-colors" id="theme-toggle"> <svg class="w-5 h-5 hidden" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="w-5 h-5" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <nav class="text-sm text-neutral-500 mb-6"> <a class="hover:text-teal-400 transition-colors" href="../../index.html">Claude Code</a> <span class="mx-2">›</span> <a class="hover:text-teal-400 transition-colors" href="index.html">Ruta 5</a> <span class="mx-2">›</span> <span class="text-neutral-300">Módulo 5.2</span> </nav> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-2xl border border-teal-500/30 p-8 mb-12"> <div class="flex items-center space-x-3 mb-4"> <span class="text-teal-400 font-bold text-lg">5.2</span> <span class="text-xs font-bold uppercase tracking-widest text-teal-400 bg-teal-500/20 border border-teal-500/30 px-3 py-1 rounded-full">Ruta 5</span> <span class="text-xs text-neutral-500">~40 min</span> </div> <h1 class="text-2xl font-bold mb-3">🧠 CLAUDE.md y memoria persistente</h1> <p class="text-neutral-300">El CLAUDE.md como instrucciones permanentes del proyecto. Memoria entre sesiones, qué guardar y qué evitar, contexto conciso y convenciones del equipo que Claude realmente respeta.</p> </div> <section class="mb-16" id="topico-1"> <h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">1</span> 📄 Qué es el CLAUDE.md</h2> <div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-4 mb-8"> <svg aria-label="Flujo: Claude inicia una sesión → lee CLAUDE.md → entiende el contexto del proyecto → responde con precisión" class="w-full h-auto" role="img" viewbox="0 0 700 160"> <defs> <filter id="m52-glow"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="20" id="m52-grid" patternunits="userSpaceOnUse" width="20" x="0" y="0"> <path d="M 20 0 L 0 0 0 20" fill="none" opacity="0.25" stroke="#2dd4bf" stroke-width="0.12"></path> </pattern> <marker id="m52-ah" markerheight="6" markerwidth="6" orient="auto" refx="3" refy="3"> <path d="M0,0 L6,3 L0,6 Z" fill="#2dd4bf"></path> </marker> <marker id="m52-ahc" markerheight="6" markerwidth="6" orient="auto" refx="3" refy="3"> <path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path> </marker> </defs> <rect fill="url(#m52-grid)" height="160" width="700"></rect> <rect fill="#0c1f1c" height="50" rx="10" stroke="#2dd4bf" stroke-width="2" width="140" x="10" y="55"></rect> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="80" y="76">🚀 Sesión</text> <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="80" y="94">Claude inicia</text> <line marker-end="url(#m52-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="150" x2="178" y1="80" y2="80"></line> <g filter="url(#m52-glow)"> <rect fill="#0c1f1c" height="70" rx="10" stroke="#2dd4bf" stroke-width="2" width="160" x="180" y="45"></rect> </g> <text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="260" y="73">📄 CLAUDE.md</text> <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="260" y="91">lectura automática</text> <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="260" y="107">al iniciar</text> <line marker-end="url(#m52-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="340" x2="368" y1="80" y2="80"></line> <rect fill="#0e1b26" height="60" rx="10" stroke="#697B93" stroke-width="1.5" width="150" x="370" y="50"></rect> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="445" y="75">🧠 Contexto</text> <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="445" y="93">proyecto comprendido</text> <line marker-end="url(#m52-ahc)" stroke="#697B93" stroke-width="1.5" x1="520" x2="548" y1="80" y2="80"></line> <rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="1.5" width="140" x="550" y="55"></rect> <text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="620" y="76">✅ Respuesta</text> <text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="620" y="94">precisa y coherente</text> </svg> <p class="text-xs text-neutral-500 text-center mt-2">El CLAUDE.md se lee automáticamente al inicio de cada sesión</p> </div> <p class="text-neutral-300 mb-6">El CLAUDE.md no es solo un README. Es el archivo de instrucciones que Claude lee antes de cualquier prompt. Define qué es el proyecto, cómo funciona y qué reglas debe seguir el agente.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <div class="flex items-center gap-2 mb-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-neutral-500 ml-2 font-mono">CLAUDE.md — estructura recomendada</span> </div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><code># my-project — Instruções do agente
 
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/curso/trilha5/modulo-5-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/en/curso/trilha5/modulo-5-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-jccode23/arckhe-/es/curso/trilha5/modulo-5-2.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../../../curso/trilha5/modulo-5-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha5/modulo-5-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-5-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<!-- NAVIGATION -->
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2" href="../../index.html">
-<span class="text-xl">🤖</span>
-<span class="font-bold text-primary">Claude Code</span>
-</a>
-<a class="text-sky-400 text-sm font-medium hidden sm:block" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-1">
-<a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors hidden md:block" href="../trilha1/index.html">🧭 Fundamentos</a>
-<a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors hidden md:block" href="../trilha2/index.html">⚙️ Instalación</a>
-<a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors hidden md:block" href="../trilha3/index.html">🧩 Skills</a>
-<a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors hidden md:block" href="../trilha4/index.html">🔁 Automatización</a>
-<a class="px-3 py-1.5 rounded-lg text-sm text-teal-400 bg-teal-500/10 font-medium" href="index.html">🏗️ Proyectos</a>
-<a class="px-3 py-1.5 rounded-lg text-sm text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors hidden md:block" href="../trilha6/index.html">🚀 Deploy</a>
-<button class="ml-2 p-2 rounded-lg text-neutral-400 hover:text-neutral-100 hover:bg-dark-700 transition-colors" id="theme-toggle">
-<svg class="w-5 h-5 hidden" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="w-5 h-5" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- BREADCRUMB -->
-<nav class="text-sm text-neutral-500 mb-6">
-<a class="hover:text-teal-400 transition-colors" href="../../index.html">Claude Code</a>
-<span class="mx-2">›</span>
-<a class="hover:text-teal-400 transition-colors" href="index.html">Ruta 5</a>
-<span class="mx-2">›</span>
-<span class="text-neutral-300">Módulo 5.2</span>
-</nav>
-<!-- HEADER -->
-<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-2xl border border-teal-500/30 p-8 mb-12">
-<div class="flex items-center space-x-3 mb-4">
-<span class="text-teal-400 font-bold text-lg">5.2</span>
-<span class="text-xs font-bold uppercase tracking-widest text-teal-400 bg-teal-500/20 border border-teal-500/30 px-3 py-1 rounded-full">Ruta 5</span>
-<span class="text-xs text-neutral-500">~40 min</span>
-</div>
-<h1 class="text-2xl font-bold mb-3">🧠 CLAUDE.md y memoria persistente</h1>
-<p class="text-neutral-300">El CLAUDE.md como instrucciones permanentes del proyecto. Memoria entre sesiones, qué guardar y qué evitar, contexto conciso y convenciones del equipo que Claude realmente respeta.</p>
-</div>
-<!-- SEÇêO 1 — O que é o CLAUDE.md -->
-<section class="mb-16" id="topico-1">
-<h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">1</span> 📄 Qué es el CLAUDE.md</h2>
-<!-- SVG inline — fluxo de leitura do CLAUDE.md -->
-<div class="rounded-2xl border border-teal-500/30 bg-dark-900/40 p-4 mb-8">
-<svg aria-label="Flujo: Claude inicia una sesión → lee CLAUDE.md → entiende el contexto del proyecto → responde con precisión" class="w-full h-auto" role="img" viewbox="0 0 700 160">
-<defs>
-<filter id="m52-glow"><fegaussianblur result="b" stddeviation="1.8"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="20" id="m52-grid" patternunits="userSpaceOnUse" width="20" x="0" y="0">
-<path d="M 20 0 L 0 0 0 20" fill="none" opacity="0.25" stroke="#2dd4bf" stroke-width="0.12"></path>
-</pattern>
-<marker id="m52-ah" markerheight="6" markerwidth="6" orient="auto" refx="3" refy="3">
-<path d="M0,0 L6,3 L0,6 Z" fill="#2dd4bf"></path>
-</marker>
-<marker id="m52-ahc" markerheight="6" markerwidth="6" orient="auto" refx="3" refy="3">
-<path d="M0,0 L6,3 L0,6 Z" fill="#697B93"></path>
-</marker>
-</defs>
-<rect fill="url(#m52-grid)" height="160" width="700"></rect>
-<!-- Step 1 -->
-<rect fill="#0c1f1c" height="50" rx="10" stroke="#2dd4bf" stroke-width="2" width="140" x="10" y="55"></rect>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="80" y="76">🚀 Sesión</text>
-<text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="80" y="94">Claude inicia</text>
-<line marker-end="url(#m52-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="150" x2="178" y1="80" y2="80"></line>
-<!-- Step 2 -->
-<g filter="url(#m52-glow)">
-<rect fill="#0c1f1c" height="70" rx="10" stroke="#2dd4bf" stroke-width="2" width="160" x="180" y="45"></rect>
-</g>
-<text fill="#2dd4bf" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="260" y="73">📄 CLAUDE.md</text>
-<text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="260" y="91">lectura automática</text>
-<text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="260" y="107">al iniciar</text>
-<line marker-end="url(#m52-ah)" stroke="#2dd4bf" stroke-width="1.5" x1="340" x2="368" y1="80" y2="80"></line>
-<!-- Step 3 -->
-<rect fill="#0e1b26" height="60" rx="10" stroke="#697B93" stroke-width="1.5" width="150" x="370" y="50"></rect>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="445" y="75">🧠 Contexto</text>
-<text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="445" y="93">proyecto comprendido</text>
-<line marker-end="url(#m52-ahc)" stroke="#697B93" stroke-width="1.5" x1="520" x2="548" y1="80" y2="80"></line>
-<!-- Step 4 -->
-<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="1.5" width="140" x="550" y="55"></rect>
-<text fill="#9ad6ff" font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle" x="620" y="76">✅ Respuesta</text>
-<text fill="#6b7280" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="620" y="94">precisa y coherente</text>
-</svg>
-<p class="text-xs text-neutral-500 text-center mt-2">El CLAUDE.md se lee automáticamente al inicio de cada sesión</p>
-</div>
-<p class="text-neutral-300 mb-6">El CLAUDE.md no es solo un README. Es el archivo de instrucciones que Claude lee antes de cualquier prompt. Define qué es el proyecto, cómo funciona y qué reglas debe seguir el agente.</p>
-<!-- Code box — CLAUDE.md de exemplo -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<div class="flex items-center gap-2 mb-3">
-<span class="w-3 h-3 rounded-full bg-red-500"></span>
-<span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-<span class="w-3 h-3 rounded-full bg-green-500"></span>
-<span class="text-xs text-neutral-500 ml-2 font-mono">CLAUDE.md — estructura recomendada</span>
-</div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><code># my-project — Instruções do agente
-
-## Visêo geral
+## Visão geral
 Dashboard pessoal de produtividade. Stack: Bun + React +
 Vite + Tailwind. Deploy: Cloudflare Pages via wrangler.
 
 ## Estrutura do projeto
 ```
 src/          → componentes React e lógica de UI
-scripts/      → data pipeline e automaçêo
+scripts/      → data pipeline e automação
 docs/adr/     → decisões de arquitetura
 ```
 
@@ -209,155 +67,7 @@ docs/adr/     → decisões de arquitetura
 - TypeScript strict mode ativado
 - Nomes de arquivos em kebab-case
 - Componentes em PascalCase
-- testes com Vitest</code></pre>
-</div>
-<!-- Grid ✓/✗ -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5">
-<h4 class="text-emerald-400 font-bold mb-3">✓ CLAUDE.md eficaz</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>• Resumen general en 2-3 líneas</li>
-<li>• Estructura de carpetas con propósito</li>
-<li>• Reglas obligatorias explícitas</li>
-<li>• Versiones del stack fijadas</li>
-<li>• Convenciones de nomenclatura</li>
-</ul>
-</div>
-<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5">
-<h4 class="text-red-400 font-bold mb-3">✗ CLAUDE.md problemático</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>• 500 líneas de historia del proyecto</li>
-<li>• Tokens de API en texto sin cifrar</li>
-<li>• Reglas vagas ("sé cuidadoso")</li>
-<li>• Desactualizado desde hace 6 meses</li>
-<li>• Copiar y pegar documentación genérica</li>
-</ul>
-</div>
-</div>
-</section>
-<!-- SEÇêO 2 — Memória entre sessões -->
-<section class="mb-16" id="topico-2">
-<h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">2</span> 💾 Memoria entre sesiones</h2>
-<p class="text-neutral-300 mb-6">Claude no tiene memoria nativa entre sesiones. Toda "memoria" debe construirse explícitamente como archivos que Claude pueda leer en la siguiente sesión.</p>
-<!-- Timeline de estratégias de memória -->
-<div class="mb-8">
-<h3 class="font-semibold mb-4 text-neutral-200">Jerarquía de memoria explícita</h3>
-<div class="space-y-4">
-<div class="flex gap-4">
-<div class="flex flex-col items-center">
-<div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📄</div>
-<div class="flex-1 w-px bg-dark-600 mt-2"></div>
-</div>
-<div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600 mb-2">
-<p class="font-semibold text-sm mb-1">CLAUDE.md — memoria permanente</p>
-<p class="text-neutral-400 text-sm">Instrucciones que nunca cambian entre sesiones: arquitectura, reglas, stack, convenciones. Se leen automáticamente.</p>
-</div>
-</div>
-<div class="flex gap-4">
-<div class="flex flex-col items-center">
-<div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📋</div>
-<div class="flex-1 w-px bg-dark-600 mt-2"></div>
-</div>
-<div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600 mb-2">
-<p class="font-semibold text-sm mb-1">docs/decisions.md — memoria de decisiones</p>
-<p class="text-neutral-400 text-sm">Registro de decisiones tomadas con Claude. "El 2026-05-10 decidimos usar TanStack Query en vez de SWR porque..."</p>
-</div>
-</div>
-<div class="flex gap-4">
-<div class="flex flex-col items-center">
-<div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">💬</div>
-</div>
-<div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600 mb-2">
-<p class="font-semibold text-sm mb-1">Prompt para traspaso de sesión — contexto de la sesión anterior</p>
-<p class="text-neutral-400 text-sm">Al terminar: «Resume lo que hicimos hoy en 5 bullets y guárdalo en docs/session-2026-05-15.md».</p>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<div class="flex items-start gap-3">
-<span class="text-primary text-lg">💡</span>
-<div>
-<p class="text-primary font-semibold text-sm mb-1">Consejo: session handoff</p>
-<p class="text-neutral-300 text-sm">Al terminar una sesión larga, pide: <code class="font-mono bg-dark-700 px-1 rounded text-teal-300 text-xs">"Escreva um handoff de sessêo em docs/handoff.md: o que foi feito, o que está pendente e quaisquer decisões tomadas."</code> En la próxima sesión, pídele a Claude que lea el handoff antes de empezar.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- SEÇêO 3 — Contexto enxuto -->
-<section class="mb-16" id="topico-3">
-<h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">3</span> ✂️ Contexto conciso</h2>
-<p class="text-neutral-300 mb-6">Un CLAUDE.md de 2.000 líneas es tan inútil como uno de 10. La información crítica debe estar al principio, y cada línea debe justificar su presencia.</p>
-<div class="bg-teal-500/10 border border-teal-500/30 rounded-xl p-6 mb-6">
-<h3 class="text-teal-400 font-semibold mb-4">Prioridad de la información en CLAUDE.md</h3>
-<div class="space-y-3">
-<div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-<div class="bg-dark-800 rounded-lg p-3 flex-1">
-<p class="font-medium text-sm">Resumen + propósito del proyecto</p>
-<p class="text-neutral-500 text-xs">Qué hace el proyecto en 2-3 líneas</p>
-</div>
-</div>
-<div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-<div class="bg-dark-800 rounded-lg p-3 flex-1">
-<p class="font-medium text-sm">Reglas obligatorias y restricciones</p>
-<p class="text-neutral-500 text-xs">Qué NUNCA puede hacer Claude</p>
-</div>
-</div>
-<div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-<div class="bg-dark-800 rounded-lg p-3 flex-1">
-<p class="font-medium text-sm">Stack y estructura de carpetas</p>
-<p class="text-neutral-500 text-xs">Dónde está cada cosa</p>
-</div>
-</div>
-<div class="flex items-center gap-3">
-<span class="w-8 h-8 rounded-full bg-dark-600 border border-dark-600 text-neutral-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span>
-<div class="bg-dark-800 rounded-lg p-3 flex-1 opacity-70">
-<p class="font-medium text-sm">Convenciones y preferencias</p>
-<p class="text-neutral-500 text-xs">Nombres, commits, revisión de código</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Grid ✓/✗ -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5">
-<h4 class="text-emerald-400 font-bold mb-3">✓ Qué incluir</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>• Propósito del proyecto (2 líneas)</li>
-<li>• Restricciones críticas de seguridad</li>
-<li>• Stack con versiones importantes</li>
-<li>• Mapa de carpetas con tree</li>
-<li>• Convenciones que difieren del estándar</li>
-</ul>
-</div>
-<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5">
-<h4 class="text-red-400 font-bold mb-3">✗ Qué no incluir</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>• Tokens, claves de API, contraseñas</li>
-<li>• Historial completo de decisiones</li>
-<li>• Tutoriales sobre cómo usar el stack</li>
-<li>• Todo el contenido del CHANGELOG</li>
-<li>• Comentarios sobre sesiones anteriores</li>
-</ul>
-</div>
-</div>
-</section>
-<!-- SEÇêO 4 — Convenções do time -->
-<section class="mb-16" id="topico-4">
-<h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">4</span> 📋 Convenciones del equipo</h2>
-<p class="text-neutral-300 mb-6">Claude sigue las convenciones cuando están escritas explícitamente. Sin eso, adopta sus propias convenciones, que pueden ser buenas, pero no serán las tuyas.</p>
-<!-- Code box de convenções -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<div class="flex items-center gap-2 mb-3">
-<span class="w-3 h-3 rounded-full bg-red-500"></span>
-<span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-<span class="w-3 h-3 rounded-full bg-green-500"></span>
-<span class="text-xs text-neutral-500 ml-2 font-mono">CLAUDE.md — sección de convenciones</span>
-</div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><code>## Convenções de código
+- testes com Vitest</code></pre> </div> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5"> <h4 class="text-emerald-400 font-bold mb-3">✓ CLAUDE.md eficaz</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Resumen general en 2-3 líneas</li> <li>• Estructura de carpetas con propósito</li> <li>• Reglas obligatorias explícitas</li> <li>• Versiones del stack fijadas</li> <li>• Convenciones de nomenclatura</li> </ul> </div> <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5"> <h4 class="text-red-400 font-bold mb-3">✗ CLAUDE.md problemático</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• 500 líneas de historia del proyecto</li> <li>• Tokens de API en texto sin cifrar</li> <li>• Reglas vagas ("sé cuidadoso")</li> <li>• Desactualizado desde hace 6 meses</li> <li>• Copiar y pegar documentación genérica</li> </ul> </div> </div> </section> <section class="mb-16" id="topico-2"> <h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">2</span> 💾 Memoria entre sesiones</h2> <p class="text-neutral-300 mb-6">Claude no tiene memoria nativa entre sesiones. Toda "memoria" debe construirse explícitamente como archivos que Claude pueda leer en la siguiente sesión.</p> <div class="mb-8"> <h3 class="font-semibold mb-4 text-neutral-200">Jerarquía de memoria explícita</h3> <div class="space-y-4"> <div class="flex gap-4"> <div class="flex flex-col items-center"> <div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📄</div> <div class="flex-1 w-px bg-dark-600 mt-2"></div> </div> <div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600 mb-2"> <p class="font-semibold text-sm mb-1">CLAUDE.md — memoria permanente</p> <p class="text-neutral-400 text-sm">Instrucciones que nunca cambian entre sesiones: arquitectura, reglas, stack, convenciones. Se leen automáticamente.</p> </div> </div> <div class="flex gap-4"> <div class="flex flex-col items-center"> <div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📋</div> <div class="flex-1 w-px bg-dark-600 mt-2"></div> </div> <div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600 mb-2"> <p class="font-semibold text-sm mb-1">docs/decisions.md — memoria de decisiones</p> <p class="text-neutral-400 text-sm">Registro de decisiones tomadas con Claude. "El 2026-05-10 decidimos usar TanStack Query en vez de SWR porque..."</p> </div> </div> <div class="flex gap-4"> <div class="flex flex-col items-center"> <div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">💬</div> </div> <div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600 mb-2"> <p class="font-semibold text-sm mb-1">Prompt para traspaso de sesión — contexto de la sesión anterior</p> <p class="text-neutral-400 text-sm">Al terminar: «Resume lo que hicimos hoy en 5 bullets y guárdalo en docs/session-2026-05-15.md».</p> </div> </div> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <div class="flex items-start gap-3"> <span class="text-primary text-lg">💡</span> <div> <p class="text-primary font-semibold text-sm mb-1">Consejo: session handoff</p> <p class="text-neutral-300 text-sm">Al terminar una sesión larga, pide: <code class="font-mono bg-dark-700 px-1 rounded text-teal-300 text-xs">"Escreva um handoff de sessão em docs/handoff.md: o que foi feito, o que está pendente e quaisquer decisões tomadas."</code> En la próxima sesión, pídele a Claude que lea el handoff antes de empezar.</p> </div> </div> </div> </section> <section class="mb-16" id="topico-3"> <h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">3</span> ✂️ Contexto conciso</h2> <p class="text-neutral-300 mb-6">Un CLAUDE.md de 2.000 líneas es tan inútil como uno de 10. La información crítica debe estar al principio, y cada línea debe justificar su presencia.</p> <div class="bg-teal-500/10 border border-teal-500/30 rounded-xl p-6 mb-6"> <h3 class="text-teal-400 font-semibold mb-4">Prioridad de la información en CLAUDE.md</h3> <div class="space-y-3"> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <div class="bg-dark-800 rounded-lg p-3 flex-1"> <p class="font-medium text-sm">Resumen + propósito del proyecto</p> <p class="text-neutral-500 text-xs">Qué hace el proyecto en 2-3 líneas</p> </div> </div> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <div class="bg-dark-800 rounded-lg p-3 flex-1"> <p class="font-medium text-sm">Reglas obligatorias y restricciones</p> <p class="text-neutral-500 text-xs">Qué NUNCA puede hacer Claude</p> </div> </div> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <div class="bg-dark-800 rounded-lg p-3 flex-1"> <p class="font-medium text-sm">Stack y estructura de carpetas</p> <p class="text-neutral-500 text-xs">Dónde está cada cosa</p> </div> </div> <div class="flex items-center gap-3"> <span class="w-8 h-8 rounded-full bg-dark-600 border border-dark-600 text-neutral-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</span> <div class="bg-dark-800 rounded-lg p-3 flex-1 opacity-70"> <p class="font-medium text-sm">Convenciones y preferencias</p> <p class="text-neutral-500 text-xs">Nombres, commits, revisión de código</p> </div> </div> </div> </div> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5"> <h4 class="text-emerald-400 font-bold mb-3">✓ Qué incluir</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Propósito del proyecto (2 líneas)</li> <li>• Restricciones críticas de seguridad</li> <li>• Stack con versiones importantes</li> <li>• Mapa de carpetas con tree</li> <li>• Convenciones que difieren del estándar</li> </ul> </div> <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5"> <h4 class="text-red-400 font-bold mb-3">✗ Qué no incluir</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Tokens, claves de API, contraseñas</li> <li>• Historial completo de decisiones</li> <li>• Tutoriales sobre cómo usar el stack</li> <li>• Todo el contenido del CHANGELOG</li> <li>• Comentarios sobre sesiones anteriores</li> </ul> </div> </div> </section> <section class="mb-16" id="topico-4"> <h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">4</span> 📋 Convenciones del equipo</h2> <p class="text-neutral-300 mb-6">Claude sigue las convenciones cuando están escritas explícitamente. Sin eso, adopta sus propias convenciones, que pueden ser buenas, pero no serán las tuyas.</p> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <div class="flex items-center gap-2 mb-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-neutral-500 ml-2 font-mono">CLAUDE.md — sección de convenciones</span> </div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><code>## Convenções de código
 
 ### Nomenclatura
 - Arquivos: kebab-case (meu-componente.tsx)
@@ -368,9 +78,9 @@ docs/adr/     → decisões de arquitetura
 
 ### Commits (Conventional Commits)
 - feat: nova feature
-- fix: correçêo de bug
-- refactor: refatoraçêo sem mudança de comportamento
-- docs: documentaçêo
+- fix: correção de bug
+- refactor: refatoração sem mudança de comportamento
+- docs: documentação
 - test: testes
 
 ### Git
@@ -380,155 +90,14 @@ docs/adr/     → decisões de arquitetura
 
 ### Imports
 - Absolutos quando disponível (src/lib/utils)
-- Relativos para arquivos no mesmo diretório</code></pre>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<div class="flex items-start gap-3">
-<span class="text-primary text-lg">💡</span>
-<div>
-<p class="text-primary font-semibold text-sm mb-1">Las convenciones vagas no funcionan</p>
-<p class="text-neutral-300 text-sm">"Usa nombres descriptivos" no es una convención, es una aspiración. "Funciones en camelCase, archivos en kebab-case, constantes en UPPER_SNAKE" es una convención que Claude puede seguir mecánicamente.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- SEÇêO 5 — O que guardar vs nêo guardar -->
-<section class="mb-16" id="topico-5">
-<h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">5</span> 🔐 Qué guardar y qué no guardar</h2>
-<p class="text-neutral-300 mb-6">El CLAUDE.md es un archivo versionado — cualquier dato sensible que contenga puede filtrarse a través del historial de git, un push accidental a un repositorio público o los logs de API.</p>
-<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5 mb-6">
-<div class="flex items-start gap-3">
-<span class="text-red-400 text-lg">⚠️</span>
-<div>
-<p class="text-red-400 font-semibold text-sm mb-1">Nunca lo pongas en CLAUDE.md</p>
-<ul class="text-neutral-300 text-sm space-y-1 mt-2">
-<li>• <code class="font-mono bg-dark-800 px-1 rounded text-red-300">OPENAI_API_KEY=sk-...</code></li>
-<li>• Credenciales de bases de datos</li>
-<li>• Tokens OAuth o JWT</li>
-<li>• Datos personales de usuarios</li>
-<li>• Claves privadas o certificados</li>
-</ul>
-</div>
-</div>
-</div>
-<!-- Code box — .env.example -->
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<div class="flex items-center gap-2 mb-3">
-<span class="w-3 h-3 rounded-full bg-red-500"></span>
-<span class="w-3 h-3 rounded-full bg-yellow-500"></span>
-<span class="w-3 h-3 rounded-full bg-green-500"></span>
-<span class="text-xs text-neutral-500 ml-2 font-mono">.env.example — plantilla segura</span>
-</div>
-<pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><code># Copie para .env e preencha os valores reais
+- Relativos para arquivos no mesmo diretório</code></pre> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <div class="flex items-start gap-3"> <span class="text-primary text-lg">💡</span> <div> <p class="text-primary font-semibold text-sm mb-1">Las convenciones vagas no funcionan</p> <p class="text-neutral-300 text-sm">"Usa nombres descriptivos" no es una convención, es una aspiración. "Funciones en camelCase, archivos en kebab-case, constantes en UPPER_SNAKE" es una convención que Claude puede seguir mecánicamente.</p> </div> </div> </div> </section> <section class="mb-16" id="topico-5"> <h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">5</span> 🔐 Qué guardar y qué no guardar</h2> <p class="text-neutral-300 mb-6">El CLAUDE.md es un archivo versionado — cualquier dato sensible que contenga puede filtrarse a través del historial de git, un push accidental a un repositorio público o los logs de API.</p> <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5 mb-6"> <div class="flex items-start gap-3"> <span class="text-red-400 text-lg">⚠️</span> <div> <p class="text-red-400 font-semibold text-sm mb-1">Nunca lo pongas en CLAUDE.md</p> <ul class="text-neutral-300 text-sm space-y-1 mt-2"> <li>• <code class="font-mono bg-dark-800 px-1 rounded text-red-300">OPENAI_API_KEY=sk-...</code></li> <li>• Credenciales de bases de datos</li> <li>• Tokens OAuth o JWT</li> <li>• Datos personales de usuarios</li> <li>• Claves privadas o certificados</li> </ul> </div> </div> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <div class="flex items-center gap-2 mb-3"> <span class="w-3 h-3 rounded-full bg-red-500"></span> <span class="w-3 h-3 rounded-full bg-yellow-500"></span> <span class="w-3 h-3 rounded-full bg-green-500"></span> <span class="text-xs text-neutral-500 ml-2 font-mono">.env.example — plantilla segura</span> </div> <pre class="font-mono text-sm text-neutral-300 overflow-x-auto"><code># Copie para .env e preencha os valores reais
 # NUNCA commit o .env — está no .gitignore
 
 OPENAI_API_KEY=          # sua chave OpenAI
 ANTHROPIC_API_KEY=       # sua chave Anthropic
 PINECONE_API_KEY=        # sua chave Pinecone
 DATABASE_URL=            # postgresql://...
-CLOUDFLARE_ACCOUNT_ID=   # ver Cloudflare Dashboard</code></pre>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5">
-<h4 class="text-emerald-400 font-bold mb-3">✓ En CLAUDE.md</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>• Nombres de variables env (sin valores)</li>
-<li>• Dónde se encuentran las configs</li>
-<li>• Reglas de acceso y permisos</li>
-<li>• Qué datos son sensibles</li>
-</ul>
-</div>
-<div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5">
-<h4 class="text-red-400 font-bold mb-3">✗ En el CLAUDE.md</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li>• Valores reales de claves de API</li>
-<li>• Cadenas de conexión con contraseña</li>
-<li>• Datos de usuarios de producción</li>
-<li>• Secretos internos de la empresa</li>
-</ul>
-</div>
-</div>
-</section>
-<!-- SEÇêO 6 — Evoluçêo do CLAUDE.md -->
-<section class="mb-12" id="topico-6">
-<h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">6</span> 🔄 Evolución del CLAUDE.md</h2>
-<p class="text-neutral-300 mb-6">El CLAUDE.md es un documento vivo. Los proyectos cambian, las stacks evolucionan, las convenciones mejoran. El archivo debe acompañar esa evolución.</p>
-<!-- Timeline de revisêo -->
-<div class="mb-8">
-<h3 class="font-semibold mb-4 text-neutral-200">Frecuencia de revisión</h3>
-<div class="space-y-4">
-<div class="flex gap-4">
-<div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📅</div>
-<div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600">
-<p class="font-semibold text-sm mb-1">Con cada cambio de stack — inmediato</p>
-<p class="text-neutral-400 text-sm">¿Cambiaste de Node a Bun? Actualiza CLAUDE.md en el mismo PR. Nunca dejes que deje de reflejar la realidad.</p>
-</div>
-</div>
-<div class="flex gap-4">
-<div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">🗓️</div>
-<div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600">
-<p class="font-semibold text-sm mb-1">Mensual — limpiar lo obsoleto</p>
-<p class="text-neutral-400 text-sm">Elimina las referencias a módulos borrados, actualiza las versiones de los paquetes y revisa las reglas que ya no tienen sentido.</p>
-</div>
-</div>
-<div class="flex gap-4">
-<div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📆</div>
-<div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600">
-<p class="font-semibold text-sm mb-1">Trimestral — revisión completa</p>
-<p class="text-neutral-400 text-sm">Vuelve a leer todo con una mirada crítica: ¿qué sigue siendo cierto? ¿Qué cambió? ¿Qué falta?</p>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-5">
-<div class="flex items-start gap-3">
-<span class="text-primary text-lg">💡</span>
-<div>
-<p class="text-primary font-semibold text-sm mb-1">CLAUDE.md en git</p>
-<p class="text-neutral-300 text-sm">Versiona el CLAUDE.md en git como cualquier otro archivo. Esto crea un historial de cómo evolucionaron las instrucciones y permite revertir cambios si alguno provoca un comportamiento inesperado.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- RESUMO FINAL -->
-<div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-2xl border border-teal-500/30 p-8">
-<h2 class="text-xl font-bold mb-6">📋 Resumen del módulo</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-<div class="bg-dark-900/50 rounded-xl p-4">
-<div class="text-teal-400 font-bold mb-2">✅ Aprendiste</div>
-<ul class="space-y-1 text-sm text-neutral-300">
-<li>• CLAUDE.md como instrucciones permanentes</li>
-<li>• Jerarquía de memoria explícita</li>
-<li>• Contexto conciso y priorizado</li>
-<li>• Convenciones en lenguaje mecánico</li>
-<li>• Seguridad: lo que nunca va en el CLAUDE.md</li>
-<li>• Frecuencia de revisión del documento</li>
-</ul>
-</div>
-<div class="bg-dark-900/50 rounded-xl p-4">
-<div class="text-teal-400 font-bold mb-2">🚀 Próximos pasos</div>
-<ul class="space-y-1 text-sm text-neutral-300">
-<li>• Escribe el CLAUDE.md de tu proyecto</li>
-<li>• Crea un .env.example con todas las variables</li>
-<li>• Configura el workflow de entrega de sesión</li>
-<li>• Programa una revisión trimestral en el calendario</li>
-</ul>
-</div>
-</div>
-<div class="flex flex-wrap gap-3 justify-start">
-<a class="px-5 py-2 bg-teal-600 text-white rounded-lg text-sm hover:bg-teal-700 transition-colors font-medium" href="modulo-5-3.html">Siguiente: 5.3 Control de versiones →</a>
-<a class="px-5 py-2 bg-dark-700 text-neutral-300 rounded-lg text-sm hover:bg-dark-600 transition-colors" href="modulo-5-1.html">← 5.1 Arquitectura</a>
-<a class="px-5 py-2 bg-dark-700 text-neutral-300 rounded-lg text-sm hover:bg-dark-600 transition-colors" href="index.html">↩ Ruta 5</a>
-</div>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-16">
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>Claude Code — Del inicio al proyecto · 2026</p>
-</div>
-</footer>
-<script>
-    const toggle = document.getElementById('theme-toggle');
+CLOUDFLARE_ACCOUNT_ID=   # ver Cloudflare Dashboard</code></pre> </div> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-5"> <h4 class="text-emerald-400 font-bold mb-3">✓ En CLAUDE.md</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Nombres de variables env (sin valores)</li> <li>• Dónde se encuentran las configs</li> <li>• Reglas de acceso y permisos</li> <li>• Qué datos son sensibles</li> </ul> </div> <div class="bg-red-900/20 border border-red-500/30 rounded-xl p-5"> <h4 class="text-red-400 font-bold mb-3">✗ En el CLAUDE.md</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li>• Valores reales de claves de API</li> <li>• Cadenas de conexión con contraseña</li> <li>• Datos de usuarios de producción</li> <li>• Secretos internos de la empresa</li> </ul> </div> </div> </section> <section class="mb-12" id="topico-6"> <h2 class="text-xl font-bold text-teal-400 mb-6 flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm font-bold">6</span> 🔄 Evolución del CLAUDE.md</h2> <p class="text-neutral-300 mb-6">El CLAUDE.md es un documento vivo. Los proyectos cambian, las stacks evolucionan, las convenciones mejoran. El archivo debe acompañar esa evolución.</p> <div class="mb-8"> <h3 class="font-semibold mb-4 text-neutral-200">Frecuencia de revisión</h3> <div class="space-y-4"> <div class="flex gap-4"> <div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📅</div> <div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600"> <p class="font-semibold text-sm mb-1">Con cada cambio de stack — inmediato</p> <p class="text-neutral-400 text-sm">¿Cambiaste de Node a Bun? Actualiza CLAUDE.md en el mismo PR. Nunca dejes que deje de reflejar la realidad.</p> </div> </div> <div class="flex gap-4"> <div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">🗓️</div> <div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600"> <p class="font-semibold text-sm mb-1">Mensual — limpiar lo obsoleto</p> <p class="text-neutral-400 text-sm">Elimina las referencias a módulos borrados, actualiza las versiones de los paquetes y revisa las reglas que ya no tienen sentido.</p> </div> </div> <div class="flex gap-4"> <div class="w-10 h-10 rounded-full bg-teal-500/20 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg flex-shrink-0">📆</div> <div class="bg-dark-800 rounded-xl p-4 flex-1 border border-dark-600"> <p class="font-semibold text-sm mb-1">Trimestral — revisión completa</p> <p class="text-neutral-400 text-sm">Vuelve a leer todo con una mirada crítica: ¿qué sigue siendo cierto? ¿Qué cambió? ¿Qué falta?</p> </div> </div> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-5"> <div class="flex items-start gap-3"> <span class="text-primary text-lg">💡</span> <div> <p class="text-primary font-semibold text-sm mb-1">CLAUDE.md en git</p> <p class="text-neutral-300 text-sm">Versiona el CLAUDE.md en git como cualquier otro archivo. Esto crea un historial de cómo evolucionaron las instrucciones y permite revertir cambios si alguno provoca un comportamiento inesperado.</p> </div> </div> </div> </section> <div class="bg-gradient-to-br from-teal-900/30 to-dark-800 rounded-2xl border border-teal-500/30 p-8"> <h2 class="text-xl font-bold mb-6">📋 Resumen del módulo</h2> <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8"> <div class="bg-dark-900/50 rounded-xl p-4"> <div class="text-teal-400 font-bold mb-2">✅ Aprendiste</div> <ul class="space-y-1 text-sm text-neutral-300"> <li>• CLAUDE.md como instrucciones permanentes</li> <li>• Jerarquía de memoria explícita</li> <li>• Contexto conciso y priorizado</li> <li>• Convenciones en lenguaje mecánico</li> <li>• Seguridad: lo que nunca va en el CLAUDE.md</li> <li>• Frecuencia de revisión del documento</li> </ul> </div> <div class="bg-dark-900/50 rounded-xl p-4"> <div class="text-teal-400 font-bold mb-2">🚀 Próximos pasos</div> <ul class="space-y-1 text-sm text-neutral-300"> <li>• Escribe el CLAUDE.md de tu proyecto</li> <li>• Crea un .env.example con todas las variables</li> <li>• Configura el workflow de entrega de sesión</li> <li>• Programa una revisión trimestral en el calendario</li> </ul> </div> </div> <div class="flex flex-wrap gap-3 justify-start"> <a class="px-5 py-2 bg-teal-600 text-white rounded-lg text-sm hover:bg-teal-700 transition-colors font-medium" href="modulo-5-3.html">Siguiente: 5.3 Control de versiones →</a> <a class="px-5 py-2 bg-dark-700 text-neutral-300 rounded-lg text-sm hover:bg-dark-600 transition-colors" href="modulo-5-1.html">← 5.1 Arquitectura</a> <a class="px-5 py-2 bg-dark-700 text-neutral-300 rounded-lg text-sm hover:bg-dark-600 transition-colors" href="index.html">↩ Ruta 5</a> </div> </div> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Claude Code — Del inicio al proyecto · 2026</p> </div> </footer> <script> const toggle = document.getElementById('theme-toggle');
     const darkIcon = document.getElementById('theme-toggle-dark-icon');
     const lightIcon = document.getElementById('theme-toggle-light-icon');
     const saved = localStorage.getItem('theme');
@@ -542,7 +111,45 @@ CLOUDFLARE_ACCOUNT_ID=   # ver Cloudflare Dashboard</code></pre>
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
       darkIcon.classList.toggle('hidden', isDark);
       lightIcon.classList.toggle('hidden', !isDark);
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
