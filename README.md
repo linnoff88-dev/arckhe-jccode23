@@ -30,4 +30,4 @@ curso/trilhaN/modulo-N-X.html  # Módulos
 HTML estático puro (Tailwind via CDN). Dark/light mode. Sem build.
 
 ---
-Feito para [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-jccode23).
+Feito para [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-jccode23/).
